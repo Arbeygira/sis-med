@@ -40,11 +40,11 @@ function Dashboard({ usuario, onLogout }) {
         </div>
 
         <nav className="sidebar-nav">
-          <Link to="/" className="nav-item active" title="Dashboard">📊 <span className="nav-label">Dashboard</span></Link>
-          <Link to="/nueva-historia" className="nav-item" title="Nueva Historia">📄 <span className="nav-label">Historia</span></Link>
-          <Link to="/reportes" className="nav-item" title="Reportes">📋 <span className="nav-label">Reportes</span></Link>
+          <Link to="/" className="nav-item active" title="Dashboard">📈 <span className="nav-label">Dashboard</span></Link>
+          <Link to="/nueva-historia" className="nav-item" title="Nueva Historia">📋 <span className="nav-label">Historia</span></Link>
+          <Link to="/reportes" className="nav-item" title="Reportes">📊 <span className="nav-label">Reportes</span></Link>
           {usuario?.rol === 'admin' && (
-            <Link to="/admin/usuarios" className="nav-item" title="Gestión de Usuarios">⚙️ <span className="nav-label">Usuarios</span></Link>
+            <Link to="/admin/usuarios" className="nav-item" title="Gestión de Usuarios">⚙ <span className="nav-label">Usuarios</span></Link>
           )}
         </nav>
 

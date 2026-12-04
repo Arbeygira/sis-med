@@ -3,17 +3,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
-  margin-bottom: 2rem;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .ambulancia-wrapper {
   position: relative;
-  height: 120px;
+  height: 100px;
   width: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  padding: 10px;
 }
 
 .ambulancia {
@@ -22,39 +26,43 @@
   gap: 0;
   animation: movimiento 3s infinite ease-in-out;
   position: relative;
+  opacity: 0.7;
 }
 
 .sirena {
   position: absolute;
-  top: -30px;
-  left: 20px;
-  width: 40px;
-  height: 30px;
+  top: -20px;
+  left: 15px;
+  width: 30px;
+  height: 25px;
   display: flex;
-  gap: 5px;
+  gap: 4px;
+  opacity: 0.6;
 }
 
 .luz {
-  width: 15px;
-  height: 15px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  animation: parpadeo 0.5s infinite;
+  animation: parpadeo 0.6s infinite;
+  background-color: #c9c9c9;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
 }
 
 .luz.roja {
-  background-color: #ff0000;
-  box-shadow: 0 0 10px #ff0000;
+  background-color: #c9c9c9;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
 }
 
 .luz.azul {
-  background-color: #0066ff;
-  box-shadow: 0 0 10px #0066ff;
-  animation-delay: 0.25s;
+  background-color: #c9c9c9;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  animation-delay: 0.3s;
 }
 
 @keyframes parpadeo {
   0%, 100% {
-    opacity: 1;
+    opacity: 0.6;
   }
   50% {
     opacity: 0.3;
@@ -62,21 +70,21 @@
 }
 
 .cabina {
-  width: 60px;
-  height: 50px;
-  background-color: #fff;
-  border: 2px solid #333;
+  width: 50px;
+  height: 40px;
+  background-color: #f5f5f5;
+  border: 2px solid #999;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 5px;
+  padding: 4px;
 }
 
 .ventana-parabrisas,
 .ventana-lateral {
-  background-color: #e0f2ff;
-  border: 1px solid #666;
+  background-color: #d9d9d9;
+  border: 1px solid #999;
   flex: 1;
   height: 20px;
   margin: 0 2px;
@@ -84,10 +92,10 @@
 }
 
 .cuerpo {
-  width: 100px;
-  height: 50px;
-  background-color: #fff;
-  border: 2px solid #333;
+  width: 80px;
+  height: 40px;
+  background-color: #f5f5f5;
+  border: 2px solid #999;
   position: relative;
   display: flex;
   align-items: center;
@@ -97,38 +105,38 @@
 .puerta-trasera {
   position: absolute;
   right: 0;
-  width: 30px;
-  height: 50px;
-  border: 2px solid #666;
-  background-color: #fff;
+  width: 25px;
+  height: 40px;
+  border: 2px solid #999;
+  background-color: #f5f5f5;
 }
 
 .simbolo-cruz {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: bold;
-  color: #ff0000;
+  color: #999;
 }
 
 .ruedas {
   display: flex;
-  gap: 60px;
+  gap: 50px;
   align-items: flex-end;
 }
 
 .rueda {
-  width: 30px;
-  height: 30px;
+  width: 25px;
+  height: 25px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .llanta {
-  width: 20px;
-  height: 20px;
-  border: 3px solid #333;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #666;
   border-radius: 50%;
-  background-color: #000;
+  background-color: #999;
 }
 
 @keyframes movimiento {
@@ -136,7 +144,7 @@
     transform: translateX(0);
   }
   50% {
-    transform: translateX(50px);
+    transform: translateX(40px);
   }
 }
 
@@ -144,10 +152,10 @@
 .carril-2,
 .carril-3 {
   position: absolute;
-  bottom: 10px;
+  bottom: 8px;
   width: 100%;
-  height: 2px;
-  background-color: rgba(255, 255, 255, 0.5);
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.1);
   animation: carrilMovimiento 2s infinite linear;
 }
 
@@ -171,35 +179,33 @@
 .ekg-container {
   width: 100%;
   max-width: 400px;
-  height: 100px;
+  height: 80px;
   display: flex;
   align-items: center;
-  background-color: rgba(0, 0, 0, 0.1);
+  background-color: #f8f9fa;
   border-radius: 8px;
   padding: 10px;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+  border: 1px solid #e0e0e0;
 }
 
 .ekg-line {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 2px #00ff00);
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.1));
 }
 
 svg polyline {
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 0 3px #00ff00);
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.1));
 }
 
 @keyframes pulso {
   0%, 100% {
     opacity: 0.8;
-    filter: drop-shadow(0 0 2px #00ff00);
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 5px #00ff00);
   }
 }
 
