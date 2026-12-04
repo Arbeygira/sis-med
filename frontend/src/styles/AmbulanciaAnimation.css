@@ -1,0 +1,219 @@
+.ambulancia-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.ambulancia-wrapper {
+  position: relative;
+  height: 120px;
+  width: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ambulancia {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  animation: movimiento 3s infinite ease-in-out;
+  position: relative;
+}
+
+.sirena {
+  position: absolute;
+  top: -30px;
+  left: 20px;
+  width: 40px;
+  height: 30px;
+  display: flex;
+  gap: 5px;
+}
+
+.luz {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  animation: parpadeo 0.5s infinite;
+}
+
+.luz.roja {
+  background-color: #ff0000;
+  box-shadow: 0 0 10px #ff0000;
+}
+
+.luz.azul {
+  background-color: #0066ff;
+  box-shadow: 0 0 10px #0066ff;
+  animation-delay: 0.25s;
+}
+
+@keyframes parpadeo {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.cabina {
+  width: 60px;
+  height: 50px;
+  background-color: #fff;
+  border: 2px solid #333;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 5px;
+}
+
+.ventana-parabrisas,
+.ventana-lateral {
+  background-color: #e0f2ff;
+  border: 1px solid #666;
+  flex: 1;
+  height: 20px;
+  margin: 0 2px;
+  border-radius: 2px;
+}
+
+.cuerpo {
+  width: 100px;
+  height: 50px;
+  background-color: #fff;
+  border: 2px solid #333;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.puerta-trasera {
+  position: absolute;
+  right: 0;
+  width: 30px;
+  height: 50px;
+  border: 2px solid #666;
+  background-color: #fff;
+}
+
+.simbolo-cruz {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff0000;
+}
+
+.ruedas {
+  display: flex;
+  gap: 60px;
+  align-items: flex-end;
+}
+
+.rueda {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.llanta {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #333;
+  border-radius: 50%;
+  background-color: #000;
+}
+
+@keyframes movimiento {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(50px);
+  }
+}
+
+.carril-1,
+.carril-2,
+.carril-3 {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.5);
+  animation: carrilMovimiento 2s infinite linear;
+}
+
+.carril-2 {
+  animation-delay: 0.5s;
+}
+
+.carril-3 {
+  animation-delay: 1s;
+}
+
+@keyframes carrilMovimiento {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.ekg-container {
+  width: 100%;
+  max-width: 400px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.ekg-line {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 2px #00ff00);
+}
+
+svg polyline {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px #00ff00);
+}
+
+@keyframes pulso {
+  0%, 100% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 2px #00ff00);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px #00ff00);
+  }
+}
+
+.ekg-line {
+  animation: pulso 2s infinite ease-in-out;
+}
+
+@media (max-width: 600px) {
+  .ambulancia-wrapper {
+    transform: scale(0.8);
+  }
+
+  .ekg-container {
+    max-width: 300px;
+    height: 80px;
+  }
+}

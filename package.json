@@ -1,0 +1,23 @@
+{
+  "name": "sis-med",
+  "version": "1.0.0",
+  "description": "Sistema de gestión de historia clínica y reportes de atención prehospitalaria",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd backend && npm run dev",
+    "client": "cd frontend && npm run dev",
+    "build": "npm run build --workspace=backend && npm run build --workspace=frontend"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "keywords": ["ambulancia", "historia-clinica", "ekg"],
+  "author": "Arbeygira",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
