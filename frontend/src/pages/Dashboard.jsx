@@ -6,11 +6,26 @@ import '../styles/Dashboard.css';
 function Dashboard({ usuario, onLogout }) {
   const [historias, setHistorias] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [config, setConfig] = useState({
+    nombre: 'SIS-MED',
+    logo: null
+  });
   const navigate = useNavigate();
 
   useEffect(() => {
     cargarHistorias();
+    cargarConfiguracion();
   }, []);
+
+  const cargarConfiguracion = async () => {
+    try {
+      const response = await fetch('http://localhost:5000/api/config');
+      const data = await response.json();
+      setConfig(data);
+    } catch (err) {
+      console.log('Error cargando config:', err);
+    }
+  };
 
   const cargarHistorias = async () => {
     try {
@@ -35,8 +50,12 @@ function Dashboard({ usuario, onLogout }) {
       {/* Sidebar */}
       <aside className="sidebar">
         <div className="sidebar-header">
-          <div className="logo">🏥</div>
-          <h2>SIS-MED</h2>
+          {config.logo ? (
+            <img src={config.logo} alt="Logo" className="sidebar-logo" />
+          ) : (
+            <div className="logo">🏥</div>
+          )}
+          <h2>{config.nombre}</h2>
         </div>
 
         <nav className="sidebar-nav">
@@ -44,7 +63,10 @@ function Dashboard({ usuario, onLogout }) {
           <Link to="/nueva-historia" className="nav-item" title="Nueva Historia">📋 <span className="nav-label">Historia</span></Link>
           <Link to="/reportes" className="nav-item" title="Reportes">📊 <span className="nav-label">Reportes</span></Link>
           {usuario?.rol === 'admin' && (
-            <Link to="/admin/usuarios" className="nav-item" title="Gestión de Usuarios">⚙ <span className="nav-label">Usuarios</span></Link>
+            <>
+              <Link to="/admin/usuarios" className="nav-item" title="Gestión de Usuarios">👥 <span className="nav-label">Usuarios</span></Link>
+              <Link to="/admin/config" className="nav-item" title="Configuración">⚙️ <span className="nav-label">Configuración</span></Link>
+            </>
           )}
         </nav>
 
@@ -53,7 +75,7 @@ function Dashboard({ usuario, onLogout }) {
             <p className="user-name">{usuario?.nombre}</p>
             <p className="user-role">{usuario?.rol}</p>
           </div>
-          <button className="btn-logout" onClick={handleLogout}>Cerrar Sesión</button>
+          <button className="btn-logout" onClick={handleLogout} title="Cerrar Sesión">🚪 Cerrar Sesión</button>
         </div>
       </aside>
 
@@ -65,7 +87,7 @@ function Dashboard({ usuario, onLogout }) {
               <h1>Bienvenido, {usuario?.nombre}</h1>
               <p>Gestión de Historia Clínica y Reportes de Atención</p>
             </div>
-            <button className="btn-logout-mobile" onClick={handleLogout} title="Cerrar Sesión">⤴️</button>
+            <button className="btn-logout-mobile" onClick={handleLogout} title="Cerrar Sesión">🚪</button>
           </div>
         </header>
 
@@ -98,6 +120,37 @@ function Dashboard({ usuario, onLogout }) {
                     <p><strong>Profesional:</strong> {historia.profesional.nombre}</p>
                   </div>
                   <div className="card-footer">
+                    <button className="btn-view" onClick={() => navigate(`/historia/${historia._id}`)}>
+                      Ver Detalles
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <section className="stats-section">
+          <div className="stat-card">
+            <h4>Total Historias</h4>
+            <p className="stat-number">{historias.length}</p>
+          </div>
+          <div className="stat-card">
+            <h4>Atenciones Hoy</h4>
+            <p className="stat-number">
+              {historias.filter(h => {
+                const hoy = new Date().toDateString();
+                return new Date(h.createdAt).toDateString() === hoy;
+              }).length}
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+export default Dashboard;
                     <button className="btn-view" onClick={() => navigate(`/historia/${historia._id}`)}>
                       Ver Detalles
                     </button>

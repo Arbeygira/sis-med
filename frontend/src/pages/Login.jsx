@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
-import AmbulanciaAnimation from '../components/AmbulanciaAnimation';
 import '../styles/Login.css';
 
 function Login({ onLogin }) {
@@ -9,7 +8,30 @@ function Login({ onLogin }) {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [config, setConfig] = useState({
+    nombre: 'SIS-MED',
+    descripcion: 'Sistema de Gestión Prehospitalaria',
+    logo: null,
+    personaAutorizada: 'Personal Autorizado'
+  });
   const navigate = useNavigate();
+
+  useEffect(() => {
+    // Cargar configuración de empresa
+    fetch('http://localhost:5000/api/config')
+      .then(res => res.json())
+      .then(data => {
+        setConfig(data);
+        // Actualizar favicon dinámicamente
+        if (data.favicon) {
+          const link = document.querySelector("link[rel*='icon']") || document.createElement('link');
+          link.rel = 'icon';
+          link.href = data.favicon;
+          document.head.appendChild(link);
+        }
+      })
+      .catch(err => console.log('Error cargando config:', err));
+  }, []);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -33,14 +55,16 @@ function Login({ onLogin }) {
 
   return (
     <div className="login-container">
-      <AmbulanciaAnimation />
-      
       <div className="login-form-container">
         <div className="login-card">
           <div className="login-header">
-            <div className="logo">🏥</div>
-            <h1>SIS-MED</h1>
-            <p>Sistema de Gestión Prehospitalaria</p>
+            {config.logo ? (
+              <img src={config.logo} alt="Logo" className="company-logo" />
+            ) : (
+              <div className="logo">🏥</div>
+            )}
+            <h1>{config.nombre}</h1>
+            <p>{config.descripcion}</p>
           </div>
 
           {error && <div className="error-message">{error}</div>}
@@ -76,7 +100,7 @@ function Login({ onLogin }) {
           </form>
 
           <div className="login-info">
-            <p>✓ Acceso restringido a personal autorizado</p>
+            <p>✓ Acceso restringido a {config.personaAutorizada}</p>
           </div>
         </div>
       </div>

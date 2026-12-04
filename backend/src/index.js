@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import authRouter from './routes/auth.js';
 import historiasRouter from './routes/historias.js';
 import reportesRouter from './routes/reportes.js';
+import configRouter from './routes/config.js';
 
 dotenv.config();
 
@@ -35,6 +36,7 @@ connectDB();
 app.use('/api/auth', authRouter);
 app.use('/api/historias', historiasRouter);
 app.use('/api/reportes', reportesRouter);
+app.use('/api/config', configRouter);
 
 // Ruta de prueba
 app.get('/api/health', (req, res) => {

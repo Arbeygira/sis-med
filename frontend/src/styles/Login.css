@@ -9,15 +9,6 @@
   overflow: hidden;
 }
 
-.ambulancia-container {
-  position: absolute;
-  top: 50px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 600px;
-}
-
 .login-form-container {
   position: relative;
   z-index: 10;
@@ -53,6 +44,13 @@
 .login-header .logo {
   font-size: 48px;
   margin-bottom: 10px;
+}
+
+.company-logo {
+  max-width: 150px;
+  max-height: 100px;
+  margin-bottom: 10px;
+  object-fit: contain;
 }
 
 .login-header h1 {
@@ -166,6 +164,11 @@
     margin-bottom: 8px;
   }
 
+  .company-logo {
+    max-width: 120px;
+    max-height: 80px;
+  }
+
   .login-header h1 {
     font-size: 24px;
     margin-bottom: 3px;
@@ -197,11 +200,6 @@
   .login-info p {
     font-size: 12px;
   }
-
-  .ambulancia-container {
-    top: 15px;
-    max-width: 100%;
-  }
 }
 
 /* Móvil pequeño (480px y menores) */
@@ -228,6 +226,11 @@
 
   .login-header .logo {
     font-size: 36px;
+  }
+
+  .company-logo {
+    max-width: 100px;
+    max-height: 70px;
   }
 
   .login-header h1 {
@@ -273,9 +276,5 @@
   .login-info p {
     font-size: 11px;
     margin-bottom: 5px;
-  }
-
-  .ambulancia-container {
-    display: none;
   }
 }
