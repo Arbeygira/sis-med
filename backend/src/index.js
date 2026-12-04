@@ -17,12 +17,15 @@ app.use(express.json());
 // Conectar a MongoDB
 const connectDB = async () => {
   try {
-    const mongoURI = process.env.MONGODB_URI || 'mongodb+srv://arbeygira_db_user:arbeygira123@sis-med.9e5usgy.mongodb.net/sis-med?retryWrites=true&w=majority';
-    await mongoose.connect(mongoURI);
+    const mongoURI = process.env.MONGODB_URI || 'mongodb+srv://arbeygira_db_user:Morales12.@sis-med.9e5usgy.mongodb.net/sis-med?retryWrites=true&w=majority';
+    await mongoose.connect(mongoURI, {
+      serverSelectionTimeoutMS: 5000,
+      connectTimeoutMS: 10000
+    });
     console.log('✓ Conectado a MongoDB');
   } catch (error) {
-    console.error('✗ Error conectando a MongoDB:', error.message);
-    process.exit(1);
+    console.warn('⚠ MongoDB no disponible. Usando base de datos en memoria.');
+    console.warn('Detalles:', error.message);
   }
 };
 

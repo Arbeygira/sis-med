@@ -1,9 +1,19 @@
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import Usuario from '../models/Usuario.js';
 
 const router = express.Router();
+
+// Base de datos en memoria
+let usuariosDB = [
+  {
+    id: 1,
+    nombre: 'Admin',
+    email: 'admin@sis-med.com',
+    password: '$2a$10$YIjlrJn0bAp1RdQqCdDEYOrEYkxLVVA3/JZdWlI8XnBsKB.kR/dLu', // admin123
+    rol: 'admin'
+  }
+];
 
 // Registrar usuario
 router.post('/registro', async (req, res) => {
@@ -14,20 +24,21 @@ router.post('/registro', async (req, res) => {
       return res.status(400).json({ error: 'Faltan campos requeridos' });
     }
 
-    const usuarioExistente = await Usuario.findOne({ email });
+    const usuarioExistente = usuariosDB.find(u => u.email === email);
     if (usuarioExistente) {
       return res.status(400).json({ error: 'El email ya está registrado' });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const nuevoUsuario = new Usuario({
+    const nuevoUsuario = {
+      id: usuariosDB.length + 1,
       nombre,
       email,
       password: hashedPassword,
       rol: rol || 'paramedico'
-    });
+    };
 
-    await nuevoUsuario.save();
+    usuariosDB.push(nuevoUsuario);
     res.status(201).json({ mensaje: 'Usuario registrado exitosamente' });
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -43,7 +54,7 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({ error: 'Email y contraseña requeridos' });
     }
 
-    const usuario = await Usuario.findOne({ email });
+    const usuario = usuariosDB.find(u => u.email === email);
     if (!usuario) {
       return res.status(401).json({ error: 'Credenciales inválidas' });
     }
@@ -54,7 +65,7 @@ router.post('/login', async (req, res) => {
     }
 
     const token = jwt.sign(
-      { id: usuario._id, email: usuario.email, rol: usuario.rol },
+      { id: usuario.id, email: usuario.email, rol: usuario.rol },
       process.env.JWT_SECRET || 'tu_clave_secreta_aqui',
       { expiresIn: '24h' }
     );
@@ -62,7 +73,7 @@ router.post('/login', async (req, res) => {
     res.json({
       token,
       usuario: {
-        id: usuario._id,
+        id: usuario.id,
         nombre: usuario.nombre,
         email: usuario.email,
         rol: usuario.rol

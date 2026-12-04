@@ -1,13 +1,21 @@
 import express from 'express';
-import HistoriaClínica from '../models/HistoriaClinica.js';
 
 const router = express.Router();
+
+// Base de datos en memoria
+let historiasDB = [];
+let historiasId = 1;
 
 // Crear nueva historia clínica
 router.post('/', async (req, res) => {
   try {
-    const nuevaHistoria = new HistoriaClínica(req.body);
-    await nuevaHistoria.save();
+    const nuevaHistoria = {
+      _id: historiasId++,
+      ...req.body,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    };
+    historiasDB.push(nuevaHistoria);
     res.status(201).json(nuevaHistoria);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -17,8 +25,7 @@ router.post('/', async (req, res) => {
 // Obtener todas las historias
 router.get('/', async (req, res) => {
   try {
-    const historias = await HistoriaClínica.find().sort({ createdAt: -1 });
-    res.json(historias);
+    res.json(historiasDB.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -27,7 +34,7 @@ router.get('/', async (req, res) => {
 // Obtener historia por ID
 router.get('/:id', async (req, res) => {
   try {
-    const historia = await HistoriaClínica.findById(req.params.id);
+    const historia = historiasDB.find(h => h._id == req.params.id);
     if (!historia) {
       return res.status(404).json({ error: 'Historia no encontrada' });
     }
@@ -40,12 +47,12 @@ router.get('/:id', async (req, res) => {
 // Actualizar historia
 router.put('/:id', async (req, res) => {
   try {
-    const historia = await HistoriaClínica.findByIdAndUpdate(
-      req.params.id,
-      { ...req.body, updatedAt: new Date() },
-      { new: true }
-    );
-    res.json(historia);
+    const index = historiasDB.findIndex(h => h._id == req.params.id);
+    if (index === -1) {
+      return res.status(404).json({ error: 'Historia no encontrada' });
+    }
+    historiasDB[index] = { ...historiasDB[index], ...req.body, updatedAt: new Date() };
+    res.json(historiasDB[index]);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -54,7 +61,11 @@ router.put('/:id', async (req, res) => {
 // Eliminar historia
 router.delete('/:id', async (req, res) => {
   try {
-    await HistoriaClínica.findByIdAndDelete(req.params.id);
+    const index = historiasDB.findIndex(h => h._id == req.params.id);
+    if (index === -1) {
+      return res.status(404).json({ error: 'Historia no encontrada' });
+    }
+    historiasDB.splice(index, 1);
     res.json({ mensaje: 'Historia eliminada' });
   } catch (error) {
     res.status(500).json({ error: error.message });

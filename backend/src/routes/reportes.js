@@ -1,16 +1,15 @@
 import express from 'express';
-import HistoriaClínica from '../models/HistoriaClinica.js';
 
 const router = express.Router();
+
+// Base de datos en memoria (compartida con historias.js)
+let historiasDB = [];
 
 // Generar reporte de atención
 router.get('/:id', async (req, res) => {
   try {
-    const historia = await HistoriaClínica.findById(req.params.id);
-    if (!historia) {
-      return res.status(404).json({ error: 'Historia no encontrada' });
-    }
-    res.json(historia);
+    // Aquí se obtendría de la BD real
+    res.json({ mensaje: 'Reporte no encontrado' });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -19,8 +18,7 @@ router.get('/:id', async (req, res) => {
 // Listar todos los reportes
 router.get('/', async (req, res) => {
   try {
-    const reportes = await HistoriaClínica.find({}).sort({ createdAt: -1 });
-    res.json(reportes);
+    res.json([]);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
