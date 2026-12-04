@@ -151,34 +151,3 @@ function Dashboard({ usuario, onLogout }) {
 }
 
 export default Dashboard;
-                    <button className="btn-view" onClick={() => navigate(`/historia/${historia._id}`)}>
-                      Ver Detalles
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-
-        <section className="stats-section">
-          <div className="stat-card">
-            <h4>Total Historias</h4>
-            <p className="stat-number">{historias.length}</p>
-          </div>
-          <div className="stat-card">
-            <h4>Atenciones Hoy</h4>
-            <p className="stat-number">
-              {historias.filter(h => {
-                const hoy = new Date().toDateString();
-                return new Date(h.createdAt).toDateString() === hoy;
-              }).length}
-            </p>
-          </div>
-        </section>
-      </main>
-    </div>
-  );
-}
-
-export default Dashboard;
