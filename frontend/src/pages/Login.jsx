@@ -9,8 +9,6 @@ function Login({ onLogin }) {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [isRegistro, setIsRegistro] = useState(false);
-  const [nombre, setNombre] = useState('');
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -33,32 +31,6 @@ function Login({ onLogin }) {
     }
   };
 
-  const handleRegistro = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError('');
-
-    try {
-      await axios.post('/api/auth/registro', {
-        nombre,
-        email,
-        password
-      });
-
-      const loginResponse = await axios.post('/api/auth/login', {
-        email,
-        password
-      });
-
-      onLogin(loginResponse.data.token, loginResponse.data.usuario);
-      navigate('/');
-    } catch (err) {
-      setError(err.response?.data?.error || 'Error al registrarse');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div className="login-container">
       <AmbulanciaAnimation />
@@ -66,28 +38,14 @@ function Login({ onLogin }) {
       <div className="login-form-container">
         <div className="login-card">
           <div className="login-header">
-            <div className="logo">🚑</div>
+            <div className="logo">🏥</div>
             <h1>SIS-MED</h1>
             <p>Sistema de Gestión Prehospitalaria</p>
           </div>
 
           {error && <div className="error-message">{error}</div>}
 
-          <form onSubmit={isRegistro ? handleRegistro : handleLogin}>
-            {isRegistro && (
-              <div className="form-group">
-                <label htmlFor="nombre">Nombre Completo</label>
-                <input
-                  id="nombre"
-                  type="text"
-                  value={nombre}
-                  onChange={(e) => setNombre(e.target.value)}
-                  placeholder="Tu nombre"
-                  required
-                />
-              </div>
-            )}
-
+          <form onSubmit={handleLogin}>
             <div className="form-group">
               <label htmlFor="email">Correo Electrónico</label>
               <input
@@ -95,7 +53,7 @@ function Login({ onLogin }) {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="tu@email.com"
+                placeholder="usuario@example.com"
                 required
               />
             </div>
@@ -113,16 +71,12 @@ function Login({ onLogin }) {
             </div>
 
             <button type="submit" disabled={loading} className="btn-login">
-              {loading ? 'Procesando...' : (isRegistro ? 'Registrarse' : 'Iniciar Sesión')}
+              {loading ? 'Iniciando sesión...' : 'Iniciar Sesión'}
             </button>
           </form>
 
-          <div className="toggle-auth">
-            {isRegistro ? (
-              <p>¿Ya tienes cuenta? <button onClick={() => setIsRegistro(false)}>Inicia sesión</button></p>
-            ) : (
-              <p>¿No tienes cuenta? <button onClick={() => setIsRegistro(true)}>Regístrate</button></p>
-            )}
+          <div className="login-info">
+            <p>✓ Acceso restringido a personal autorizado</p>
           </div>
         </div>
       </div>

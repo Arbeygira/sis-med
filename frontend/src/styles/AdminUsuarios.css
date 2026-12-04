@@ -1,0 +1,499 @@
+.admin-usuarios {
+  margin-left: 280px;
+  padding: 30px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.admin-header {
+  margin-bottom: 40px;
+}
+
+.admin-header h1 {
+  font-size: 32px;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.admin-header p {
+  color: #666;
+  font-size: 16px;
+}
+
+.admin-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+.admin-section {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f0f0f0;
+}
+
+.admin-section h2 {
+  font-size: 20px;
+  color: #1a1a1a;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+/* Formulario */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #2d7dd9;
+  background-color: white;
+  box-shadow: 0 0 0 3px rgba(45, 125, 217, 0.1);
+  outline: none;
+}
+
+.btn-crear {
+  padding: 14px 20px;
+  background: linear-gradient(135deg, #2d7dd9 0%, #1e5ba8 100%);
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.btn-crear:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(45, 125, 217, 0.3);
+}
+
+.btn-crear:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Alertas */
+.alert {
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  border-left: 4px solid;
+}
+
+.alert-success {
+  background-color: rgba(40, 167, 69, 0.1);
+  color: #28a745;
+  border-color: #28a745;
+}
+
+.alert-error {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+  border-color: #dc3545;
+}
+
+/* Tabla de usuarios */
+.usuarios-table-container {
+  overflow-x: auto;
+}
+
+.usuarios-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.usuarios-table thead {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.usuarios-table th {
+  padding: 15px 20px;
+  text-align: left;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 14px;
+}
+
+.usuarios-table tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.3s ease;
+}
+
+.usuarios-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.usuarios-table td {
+  padding: 15px 20px;
+  font-size: 14px;
+  color: #666;
+}
+
+.usuarios-table td strong {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+/* Badges de rol */
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.badge-admin {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+}
+
+.badge-doctor {
+  background-color: rgba(45, 125, 217, 0.1);
+  color: #2d7dd9;
+}
+
+.badge-paramedico {
+  background-color: rgba(40, 167, 69, 0.1);
+  color: #28a745;
+}
+
+.badge-enfermero {
+  background-color: rgba(255, 193, 7, 0.1);
+  color: #ffc107;
+}
+
+/* Sin datos */
+.no-data {
+  text-align: center;
+  color: #999;
+  padding: 40px;
+  font-size: 16px;
+}
+
+/* Tablet grande (1024px) */
+@media (max-width: 1024px) {
+  .admin-usuarios {
+    margin-left: 70px;
+    padding: 20px 15px;
+  }
+
+  .admin-header h1 {
+    font-size: 28px;
+  }
+
+  .admin-section {
+    padding: 20px;
+  }
+
+  .admin-section h2 {
+    font-size: 18px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .usuarios-table {
+    font-size: 13px;
+  }
+
+  .usuarios-table th,
+  .usuarios-table td {
+    padding: 12px 10px;
+  }
+}
+
+/* Tablet (768px y menores) */
+@media (max-width: 768px) {
+  .admin-usuarios {
+    margin-left: 70px;
+    padding: 15px 10px;
+    min-height: auto;
+  }
+
+  .admin-header {
+    margin-bottom: 25px;
+  }
+
+  .admin-header h1 {
+    font-size: 24px;
+  }
+
+  .admin-header p {
+    font-size: 14px;
+  }
+
+  .admin-content {
+    gap: 20px;
+  }
+
+  .admin-section {
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .admin-section h2 {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .form-group {
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+
+  .form-group input,
+  .form-group select {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .btn-crear {
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+
+  .alert {
+    padding: 12px 15px;
+    font-size: 13px;
+  }
+
+  .usuarios-table-container {
+    overflow-x: auto;
+  }
+
+  .usuarios-table {
+    font-size: 12px;
+    width: 100%;
+  }
+
+  .usuarios-table th,
+  .usuarios-table td {
+    padding: 10px 8px;
+  }
+
+  .usuarios-table th {
+    font-size: 12px;
+  }
+
+  .badge {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
+/* Móvil pequeño (480px y menores) */
+@media (max-width: 480px) {
+  .admin-usuarios {
+    margin-left: 0;
+    padding: 12px 10px;
+    padding-bottom: 80px;
+  }
+
+  .admin-header {
+    margin-bottom: 20px;
+  }
+
+  .admin-header h1 {
+    font-size: 20px;
+    margin-bottom: 5px;
+  }
+
+  .admin-header p {
+    font-size: 12px;
+  }
+
+  .admin-content {
+    gap: 15px;
+  }
+
+  .admin-section {
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .admin-section h2 {
+    font-size: 15px;
+    margin-bottom: 12px;
+  }
+
+  .admin-form {
+    gap: 15px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .form-group {
+    gap: 5px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  .form-group input,
+  .form-group select {
+    padding: 10px 10px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+
+  .btn-crear {
+    padding: 11px 12px;
+    font-size: 13px;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .alert {
+    padding: 10px 12px;
+    font-size: 12px;
+    margin-bottom: 15px;
+    border-left-width: 3px;
+  }
+
+  .alert-success {
+    background-color: rgba(40, 167, 69, 0.15);
+  }
+
+  .alert-error {
+    background-color: rgba(220, 53, 69, 0.15);
+  }
+
+  /* Tabla responsiva para móvil */
+  .usuarios-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+  }
+
+  .usuarios-table {
+    font-size: 11px;
+    width: 100%;
+    min-width: 500px;
+  }
+
+  .usuarios-table thead {
+    background-color: #f0f0f0;
+  }
+
+  .usuarios-table th {
+    padding: 8px 6px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .usuarios-table td {
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+
+  .usuarios-table tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 6px;
+    font-size: 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .no-data {
+    padding: 30px 15px;
+    font-size: 14px;
+  }
+}
+
+/* Muito pequeno (máx 320px) */
+@media (max-width: 320px) {
+  .admin-usuarios {
+    padding: 10px 8px;
+    padding-bottom: 80px;
+  }
+
+  .admin-header h1 {
+    font-size: 18px;
+  }
+
+  .admin-header p {
+    font-size: 11px;
+  }
+
+  .admin-section {
+    padding: 10px;
+  }
+
+  .form-group input,
+  .form-group select {
+    font-size: 14px;
+  }
+
+  .usuarios-table {
+    min-width: 100%;
+  }
+
+  .usuarios-table th,
+  .usuarios-table td {
+    padding: 6px 4px;
+    font-size: 10px;
+  }
+}

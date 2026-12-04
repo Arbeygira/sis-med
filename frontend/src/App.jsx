@@ -4,6 +4,7 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import NuevaHistoria from './pages/NuevaHistoria';
 import Reportes from './pages/Reportes';
+import AdminUsuarios from './pages/AdminUsuarios';
 import './styles/App.css';
 
 function App() {
@@ -49,6 +50,10 @@ function App() {
         <Route 
           path="/reportes" 
           element={token ? <Reportes /> : <Navigate to="/login" />} 
+        />
+        <Route 
+          path="/admin/usuarios" 
+          element={token ? <AdminUsuarios usuario={usuario} token={token} /> : <Navigate to="/login" />} 
         />
       </Routes>
     </Router>

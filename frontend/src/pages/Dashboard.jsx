@@ -35,14 +35,17 @@ function Dashboard({ usuario, onLogout }) {
       {/* Sidebar */}
       <aside className="sidebar">
         <div className="sidebar-header">
-          <div className="logo">🚑</div>
+          <div className="logo">🏥</div>
           <h2>SIS-MED</h2>
         </div>
 
         <nav className="sidebar-nav">
-          <Link to="/" className="nav-item active">📊 Dashboard</Link>
-          <Link to="/nueva-historia" className="nav-item">📝 Nueva Historia</Link>
-          <Link to="/reportes" className="nav-item">📋 Reportes</Link>
+          <Link to="/" className="nav-item active" title="Dashboard">📊 <span className="nav-label">Dashboard</span></Link>
+          <Link to="/nueva-historia" className="nav-item" title="Nueva Historia">📄 <span className="nav-label">Historia</span></Link>
+          <Link to="/reportes" className="nav-item" title="Reportes">📋 <span className="nav-label">Reportes</span></Link>
+          {usuario?.rol === 'admin' && (
+            <Link to="/admin/usuarios" className="nav-item" title="Gestión de Usuarios">⚙️ <span className="nav-label">Usuarios</span></Link>
+          )}
         </nav>
 
         <div className="sidebar-footer">
@@ -57,8 +60,13 @@ function Dashboard({ usuario, onLogout }) {
       {/* Main Content */}
       <main className="main-content">
         <header className="dashboard-header">
-          <h1>Bienvenido, {usuario?.nombre}</h1>
-          <p>Gestión de Historia Clínica y Reportes de Atención</p>
+          <div className="header-top">
+            <div>
+              <h1>Bienvenido, {usuario?.nombre}</h1>
+              <p>Gestión de Historia Clínica y Reportes de Atención</p>
+            </div>
+            <button className="btn-logout-mobile" onClick={handleLogout} title="Cerrar Sesión">⤴️</button>
+          </div>
         </header>
 
         <section className="dashboard-section">
