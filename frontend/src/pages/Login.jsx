@@ -100,7 +100,7 @@ function Login({ onLogin }) {
           </form>
 
           <div className="login-info">
-            <p>✓ Acceso restringido a {config.personaAutorizada}</p>
+            <p>✓ {config.personaAutorizada}</p>
           </div>
         </div>
       </div>
